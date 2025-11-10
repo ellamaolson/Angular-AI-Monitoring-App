@@ -1,0 +1,185 @@
+{
+  "models": [
+    {
+      "id": "credit-risk-v3",
+      "name": "CreditRisk",
+      "version": "3.2.1",
+      "owner": "risk-eng@acmebank.example",
+      "createdAt": "2025-06-10T09:00:00Z",
+      "lastDeployedAt": "2025-10-28T14:20:00Z",
+      "tags": ["finance", "binary-classification", "tabular"],
+      "riskTier": "medium"
+    }
+  ],
+  "metrics": [
+    {
+      "modelId": "credit-risk-v3",
+      "agg24h": {
+        "totalPredictions": 12843,
+        "errorRate": 0.004,
+        "avgLatencyMs": 62,
+        "driftScore": 0.21
+      },
+      "series": [
+        { "ts": "2025-11-10T08:00:00Z", "accuracy": 0.934, "latencyMs": 61 },
+        { "ts": "2025-11-10T09:00:00Z", "accuracy": 0.936, "latencyMs": 63 },
+        { "ts": "2025-11-10T10:00:00Z", "accuracy": 0.931, "latencyMs": 60 },
+        { "ts": "2025-11-10T11:00:00Z", "accuracy": 0.937, "latencyMs": 62 },
+        { "ts": "2025-11-10T12:00:00Z", "accuracy": 0.935, "latencyMs": 65 }
+      ]
+    }
+  ],
+  "predictions": [
+    {
+      "id": "p-10001",
+      "modelId": "credit-risk-v3",
+      "timestamp": "2025-11-10T11:58:12Z",
+      "inputSummary": "age=44, income=52k, debts=2",
+      "latencyMs": 55,
+      "decision": "Approve",
+      "score": 0.78,
+      "sensitiveAttributes": { "gender": "F", "ageBracket": "35-54" },
+      "inputFeatures": {
+        "age": 44,
+        "annual_income_k": 52,
+        "num_open_loans": 3,
+        "num_delinquencies_24m": 0,
+        "debt_to_income": 0.31,
+        "loan_amount_k": 12
+      },
+      "explanations": [
+        { "feature": "debt_to_income", "contribution": 0.24 },
+        { "feature": "num_delinquencies_24m", "contribution": 0.19 },
+        { "feature": "annual_income_k", "contribution": 0.11 },
+        { "feature": "loan_amount_k", "contribution": -0.05 }
+      ]
+    },
+    {
+      "id": "p-10002",
+      "modelId": "credit-risk-v3",
+      "timestamp": "2025-11-10T12:02:41Z",
+      "inputSummary": "age=28, income=34k, debts=1",
+      "latencyMs": 69,
+      "decision": "Deny",
+      "score": 0.31,
+      "sensitiveAttributes": { "gender": "M", "ageBracket": "18-34" },
+      "inputFeatures": {
+        "age": 28,
+        "annual_income_k": 34,
+        "num_open_loans": 2,
+        "num_delinquencies_24m": 1,
+        "debt_to_income": 0.46,
+        "loan_amount_k": 15
+      },
+      "explanations": [
+        { "feature": "debt_to_income", "contribution": -0.27 },
+        { "feature": "num_delinquencies_24m", "contribution": -0.18 },
+        { "feature": "annual_income_k", "contribution": 0.06 },
+        { "feature": "loan_amount_k", "contribution": -0.04 }
+      ]
+    },
+    {
+      "id": "p-10003",
+      "modelId": "credit-risk-v3",
+      "timestamp": "2025-11-10T12:08:03Z",
+      "inputSummary": "age=61, income=80k, debts=0",
+      "latencyMs": 58,
+      "decision": "Approve",
+      "score": 0.84,
+      "sensitiveAttributes": { "gender": "F", "ageBracket": "55+" },
+      "inputFeatures": {
+        "age": 61,
+        "annual_income_k": 80,
+        "num_open_loans": 2,
+        "num_delinquencies_24m": 0,
+        "debt_to_income": 0.22,
+        "loan_amount_k": 8
+      },
+      "explanations": [
+        { "feature": "debt_to_income", "contribution": 0.31 },
+        { "feature": "num_delinquencies_24m", "contribution": 0.15 },
+        { "feature": "annual_income_k", "contribution": 0.09 },
+        { "feature": "age", "contribution": 0.02 }
+      ]
+    }
+  ],
+  "audit": [
+    {
+      "id": "a-001",
+      "modelId": "credit-risk-v3",
+      "ts": "2025-10-28T14:20:00Z",
+      "type": "DEPLOY",
+      "actor": "ci-bot",
+      "message": "Deployed CreditRisk 3.2.1 to prod-eu-west1"
+    },
+    {
+      "id": "a-002",
+      "modelId": "credit-risk-v3",
+      "ts": "2025-11-10T10:12:03Z",
+      "type": "PREDICT",
+      "actor": "gateway",
+      "message": "Batch prediction job completed (5000 rows)"
+    },
+    {
+      "id": "a-003",
+      "modelId": "credit-risk-v3",
+      "ts": "2025-11-10T11:47:18Z",
+      "type": "POLICY",
+      "actor": "compliance-admin",
+      "message": "Updated checklist EU_AI_ACT v1.2"
+    },
+    {
+      "id": "a-004",
+      "modelId": "credit-risk-v3",
+      "ts": "2025-11-10T11:55:44Z",
+      "type": "ERROR",
+      "actor": "gateway",
+      "message": "Spike: latency above SLO for 4m (p95=210ms)"
+    }
+  ],
+  "checklists": [
+    {
+      "id": "eu-ai-act-basic",
+      "title": "EU AI Act (Basic) — CreditRisk–v3",
+      "framework": "EU_AI_ACT",
+      "items": [
+        {
+          "id": "purpose-consent",
+          "title": "Purpose & Consent",
+          "description": "Document intended use, user groups, and obtain consent where applicable.",
+          "required": true
+        },
+        {
+          "id": "data-governance",
+          "title": "Data Governance",
+          "description": "Describe training data provenance, cleaning, and quality controls.",
+          "required": true
+        },
+        {
+          "id": "risk-management",
+          "title": "Risk Management",
+          "description": "Describe known risks, mitigations, and fallback procedures.",
+          "required": true
+        },
+        {
+          "id": "human-oversight",
+          "title": "Human Oversight",
+          "description": "Define human-in-the-loop checkpoints and responsibilities.",
+          "required": true
+        },
+        {
+          "id": "transparency",
+          "title": "Transparency & Explainability",
+          "description": "Explain model behavior in user-understandable terms; provide feature attributions.",
+          "required": true
+        },
+        {
+          "id": "post-market",
+          "title": "Post-Market Monitoring",
+          "description": "Outline monitoring metrics, alert thresholds, and incident handling.",
+          "required": true
+        }
+      ]
+    }
+  ]
+}
