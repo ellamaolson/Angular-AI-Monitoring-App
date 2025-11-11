@@ -1,0 +1,85 @@
+.overview {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.overview__header {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.overview__header h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 600;
+}
+
+.overview__subtitle {
+  margin: 0;
+  max-width: 720px;
+  color: rgba(0, 0, 0, 0.65);
+}
+
+mat-chip-set {
+  max-width: 480px;
+}
+
+.overview__grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.overview__card {
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+}
+
+.overview__card--primary {
+  background: linear-gradient(135deg, rgba(63, 81, 181, 0.12), rgba(63, 81, 181, 0.04));
+}
+
+.overview__stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.overview__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.overview__stat-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(0, 0, 0, 0.54);
+}
+
+.overview__stat-value {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.87);
+}
+
+.overview__todo {
+  margin: 1.25rem 0 0;
+  padding-left: 1.25rem;
+  color: rgba(0, 0, 0, 0.74);
+}
+
+.overview__todo li + li {
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 600px) {
+  .overview__stat-row {
+    grid-template-columns: 1fr;
+  }
+}

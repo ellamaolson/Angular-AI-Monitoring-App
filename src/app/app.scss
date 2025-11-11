@@ -1,0 +1,118 @@
+:host {
+  display: block;
+  height: 100dvh;
+}
+
+.app-shell {
+  height: 100%;
+  background: transparent;
+}
+
+.app-shell__sidenav {
+  width: 264px;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  background: rgba(20, 24, 36, 0.98);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.app-shell__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-inline: 0.5rem;
+}
+
+.app-shell__brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.16);
+  color: inherit;
+}
+
+.app-shell__brand-text {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.app-shell__nav {
+  flex: 1 1 auto;
+  overflow-y: auto;
+}
+
+.app-shell__nav :where(a[mat-list-item]) {
+  border-radius: 0.75rem;
+  margin-bottom: 0.5rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.app-shell__nav :where(a[mat-list-item]:hover) {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.app-shell__nav-item--active {
+  background: rgba(144, 202, 249, 0.24) !important;
+  color: #fff !important;
+}
+
+.app-shell__content {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  background: linear-gradient(180deg, rgba(248, 250, 255, 1) 0%, #ffffff 120%);
+}
+
+.app-shell__toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  gap: 0.25rem;
+}
+
+.app-shell__toolbar-title {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.app-shell__spacer {
+  flex: 1 1 auto;
+}
+
+.app-shell__menu-button {
+  display: none;
+}
+
+.app-shell__router-content {
+  flex: 1 1 auto;
+  padding: 2.5rem clamp(1rem, 4vw, 3.5rem);
+  background: transparent;
+}
+
+@media (max-width: 960px) {
+  .app-shell__sidenav {
+    width: min(75vw, 240px);
+  }
+
+  .app-shell__menu-button {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 600px) {
+  .app-shell__router-content {
+    padding: 1.5rem 1rem;
+  }
+}

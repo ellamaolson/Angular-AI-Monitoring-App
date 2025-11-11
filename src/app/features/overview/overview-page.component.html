@@ -1,0 +1,64 @@
+<section class="overview">
+  <header class="overview__header">
+    <h1>CreditRisk–v3 Overview</h1>
+    <p class="overview__subtitle">
+      A quick snapshot of model health, recent performance, and operational status. Live data coming
+      soon.
+    </p>
+    <mat-chip-set>
+      <mat-chip appearance="outlined" selected>
+        <mat-icon matChipAvatar color="primary">shield</mat-icon>
+        Risk Tier · Medium
+      </mat-chip>
+      <mat-chip appearance="outlined">
+        <mat-icon matChipAvatar color="primary">sync</mat-icon>
+        Last refreshed · moments ago
+      </mat-chip>
+    </mat-chip-set>
+  </header>
+
+  <div class="overview__grid">
+    <mat-card class="overview__card overview__card--primary">
+      <mat-card-subtitle>Model Owner</mat-card-subtitle>
+      <mat-card-title>Risk &amp; Compliance</mat-card-title>
+      <mat-card-content>
+        <p>Primary contact: compliance-team@creditrisk.dev</p>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="overview__card">
+      <mat-card-title-group>
+        <mat-card-title>Performance Snapshot</mat-card-title>
+        <mat-card-subtitle>Last 24 hours</mat-card-subtitle>
+      </mat-card-title-group>
+      <mat-divider></mat-divider>
+      <mat-card-content>
+        <div class="overview__stat-row">
+          <div class="overview__stat">
+            <span class="overview__stat-label">Predictions</span>
+            <span class="overview__stat-value">––</span>
+          </div>
+          <div class="overview__stat">
+            <span class="overview__stat-label">Error Rate</span>
+            <span class="overview__stat-value">––</span>
+          </div>
+          <div class="overview__stat">
+            <span class="overview__stat-label">Latency</span>
+            <span class="overview__stat-value">––</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="overview__card">
+      <mat-card-title>Next Steps</mat-card-title>
+      <mat-card-content>
+        <ul class="overview__todo">
+          <li>Hook up metrics endpoint and drift signals.</li>
+          <li>Wire the predictions explorer for deep dives.</li>
+          <li>Capture checklist completion state and export flow.</li>
+        </ul>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</section>
