@@ -1,64 +1,123 @@
 <section class="overview">
-  <header class="overview__header">
-    <h1>CreditRisk–v3 Overview</h1>
-    <p class="overview__subtitle">
-      A quick snapshot of model health, recent performance, and operational status. Live data coming
-      soon.
-    </p>
-    <mat-chip-set>
-      <mat-chip appearance="outlined" selected>
-        <mat-icon matChipAvatar color="primary">shield</mat-icon>
-        Risk Tier · Medium
-      </mat-chip>
-      <mat-chip appearance="outlined">
-        <mat-icon matChipAvatar color="primary">sync</mat-icon>
-        Last refreshed · moments ago
-      </mat-chip>
-    </mat-chip-set>
-  </header>
-
-  <div class="overview__grid">
-    <mat-card class="overview__card overview__card--primary">
-      <mat-card-subtitle>Model Owner</mat-card-subtitle>
-      <mat-card-title>Risk &amp; Compliance</mat-card-title>
-      <mat-card-content>
-        <p>Primary contact: compliance-team@creditrisk.dev</p>
-      </mat-card-content>
-    </mat-card>
-
-    <mat-card class="overview__card">
-      <mat-card-title-group>
-        <mat-card-title>Performance Snapshot</mat-card-title>
-        <mat-card-subtitle>Last 24 hours</mat-card-subtitle>
-      </mat-card-title-group>
-      <mat-divider></mat-divider>
-      <mat-card-content>
-        <div class="overview__stat-row">
-          <div class="overview__stat">
-            <span class="overview__stat-label">Predictions</span>
-            <span class="overview__stat-value">––</span>
-          </div>
-          <div class="overview__stat">
-            <span class="overview__stat-label">Error Rate</span>
-            <span class="overview__stat-value">––</span>
-          </div>
-          <div class="overview__stat">
-            <span class="overview__stat-label">Latency</span>
-            <span class="overview__stat-value">––</span>
-          </div>
-        </div>
-      </mat-card-content>
-    </mat-card>
-
-    <mat-card class="overview__card">
-      <mat-card-title>Next Steps</mat-card-title>
-      <mat-card-content>
-        <ul class="overview__todo">
-          <li>Hook up metrics endpoint and drift signals.</li>
-          <li>Wire the predictions explorer for deep dives.</li>
-          <li>Capture checklist completion state and export flow.</li>
-        </ul>
-      </mat-card-content>
-    </mat-card>
+  @if (viewState | async; as state) { @switch (state.status) { @case ('loading') {
+  <div class="overview__loading">
+    <mat-icon class="overview__loading-icon" color="primary">hourglass_empty</mat-icon>
+    <span>Loading model overview…</span>
   </div>
+  } @case ('error') {
+  <div class="overview__error" role="alert">
+    <mat-icon class="overview__error-icon" color="warn">error_outline</mat-icon>
+    <div>
+      <h2>Unable to load model overview</h2>
+      <p>Check your connection or try refreshing the page.</p>
+    </div>
+  </div>
+  } @case ('loaded') {
+  <div class="overview__main">
+    <header class="overview__header">
+      <h1>{{ state.data.modelName }}</h1>
+      <p class="overview__subtitle">
+        Monitoring insights for {{ state.data.modelName }}. Data updates continuously from the last
+        24 hours of activity.
+      </p>
+      <div class="overview__owner">
+        <mat-icon color="primary">account_circle</mat-icon>
+        <div>
+          <span class="overview__owner-label">Model owner</span>
+          <span class="overview__owner-value">{{ state.data.owner }}</span>
+        </div>
+      </div>
+      <div class="overview__meta">
+        <mat-chip-set class="overview__meta-primary">
+          <mat-chip appearance="outlined" selected>
+            <mat-icon matChipAvatar color="primary">shield</mat-icon>
+            Risk Tier · {{ state.data.riskTier | titlecase }}
+          </mat-chip>
+          <mat-chip appearance="outlined">
+            <mat-icon matChipAvatar color="primary">sync</mat-icon>
+            Last deployment · {{ state.data.lastDeployedAt | date : 'medium' }}
+          </mat-chip>
+        </mat-chip-set>
+      </div>
+    </header>
+
+    <div class="overview__metrics-header">
+      <h2>Performance metrics (last 24 hours)</h2>
+      <p>Aggregated model health indicators refreshed from the last day of activity.</p>
+    </div>
+
+    <div class="overview__grid overview__grid--snapshot">
+      <mat-card class="overview__card">
+        <mat-card-subtitle>Predictions</mat-card-subtitle>
+        <mat-card-title class="overview__metric-value">
+          {{ state.data.metrics.totalPredictions | number }}
+        </mat-card-title>
+        <mat-card-content>
+          <p class="overview__metric-caption">
+            Total predictions served during the selected window.
+          </p>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="overview__card">
+        <mat-card-subtitle>Error Rate</mat-card-subtitle>
+        <mat-card-title class="overview__metric-value overview__metric-value--status">
+          <span
+            class="overview__error-indicator overview__error-indicator--{{
+              state.data.metrics.errorRateColor
+            }}"
+            aria-hidden="true"
+          ></span>
+          <span class="overview__drift-value">
+            {{ state.data.metrics.errorRate | percent : '1.1-2' }}
+          </span>
+        </mat-card-title>
+        <mat-card-content>
+          <p class="overview__metric-caption">Observed failure rate across predictions.</p>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="overview__card">
+        <mat-card-subtitle>Latency (avg)</mat-card-subtitle>
+        <mat-card-title class="overview__metric-value">
+          {{ state.data.metrics.avgLatencyMs | number : '1.0-0' }}
+          <small>ms</small>
+        </mat-card-title>
+        <mat-card-content>
+          <p class="overview__metric-caption">Average response time for successful predictions.</p>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="overview__card overview__card--drift">
+        <mat-card-subtitle>Drift Score</mat-card-subtitle>
+        <mat-card-title class="overview__metric-value overview__metric-value--drift">
+          <span
+            class="overview__drift-indicator overview__drift-indicator--{{
+              state.data.metrics.driftColor
+            }}"
+            aria-hidden="true"
+          ></span>
+          <span class="overview__drift-value">
+            {{ state.data.metrics.driftScore | number : '1.2-2' }}
+          </span>
+        </mat-card-title>
+        <mat-card-content>
+          <p class="overview__metric-caption">
+            Lower scores indicate stable input distributions. High scores may need investigation.
+          </p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+
+  @if (state.data.tags.length) {
+  <div class="overview__tags-footer">
+    <span class="overview__meta-tags-label">Tags</span>
+    <mat-chip-set>
+      @for (tag of state.data.tags; track tag) {
+      <mat-chip appearance="outlined">{{ tag }}</mat-chip>
+      }
+    </mat-chip-set>
+  </div>
+  } } } }
 </section>
