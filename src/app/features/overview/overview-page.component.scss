@@ -38,6 +38,24 @@ mat-chip-set {
   flex-direction: column;
 }
 
+.overview__card
+  :where(
+    .mat-mdc-card-subtitle,
+    .mat-mdc-card-title,
+    .mat-mdc-card-title-group,
+    .mat-mdc-card-content
+  ) {
+  padding-inline: 1.5rem;
+}
+
+.overview__card :where(.mat-mdc-card-subtitle, .mat-mdc-card-title, .mat-mdc-card-title-group) {
+  padding-top: 1.25rem;
+}
+
+.overview__card :where(.mat-mdc-card-content) {
+  padding-bottom: 1.5rem;
+}
+
 .overview__card--primary {
   background: linear-gradient(135deg, rgba(63, 81, 181, 0.12), rgba(63, 81, 181, 0.04));
 }
