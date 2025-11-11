@@ -9,6 +9,8 @@ import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 
 import { MetricsService, ModelService } from '../../core/services';
 import { Model, ModelMetrics } from '../../core/models';
+import { DriftColorPipe } from '../../shared/pipes/drift-color.pipe';
+import { ErrorRateColorPipe } from '../../shared/pipes/error-rate-color.pipe';
 
 type LoadState<T> =
   | { status: 'loading' }
@@ -27,8 +29,6 @@ interface OverviewViewModel {
     errorRate: number;
     avgLatencyMs: number;
     driftScore: number;
-    driftColor: 'low' | 'medium' | 'high';
-    errorRateColor: 'low' | 'medium' | 'high';
   };
 }
 
@@ -45,6 +45,8 @@ interface OverviewViewModel {
     DecimalPipe,
     PercentPipe,
     TitleCasePipe,
+    DriftColorPipe,
+    ErrorRateColorPipe,
   ],
   templateUrl: './overview-page.component.html',
   styleUrl: './overview-page.component.scss',
@@ -90,29 +92,7 @@ export class OverviewPageComponent {
         errorRate: metrics.agg24h.errorRate,
         avgLatencyMs: metrics.agg24h.avgLatencyMs,
         driftScore: metrics.agg24h.driftScore,
-        driftColor: this.getDriftColor(metrics.agg24h.driftScore),
-        errorRateColor: this.getErrorRateColor(metrics.agg24h.errorRate),
       },
     };
-  }
-
-  private getDriftColor(score: number): 'low' | 'medium' | 'high' {
-    if (score < 0.3) {
-      return 'low';
-    }
-    if (score < 0.6) {
-      return 'medium';
-    }
-    return 'high';
-  }
-
-  private getErrorRateColor(rate: number): 'low' | 'medium' | 'high' {
-    if (rate < 0.2) {
-      return 'low';
-    }
-    if (rate < 0.4) {
-      return 'medium';
-    }
-    return 'high';
   }
 }

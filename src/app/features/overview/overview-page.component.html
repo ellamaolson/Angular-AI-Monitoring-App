@@ -64,7 +64,7 @@
         <mat-card-title class="overview__metric-value overview__metric-value--status">
           <span
             class="overview__error-indicator overview__error-indicator--{{
-              state.data.metrics.errorRateColor
+              state.data.metrics.errorRate | errorRateColor
             }}"
             aria-hidden="true"
           ></span>
@@ -93,7 +93,7 @@
         <mat-card-title class="overview__metric-value overview__metric-value--drift">
           <span
             class="overview__drift-indicator overview__drift-indicator--{{
-              state.data.metrics.driftColor
+              state.data.metrics.driftScore | driftColor
             }}"
             aria-hidden="true"
           ></span>
