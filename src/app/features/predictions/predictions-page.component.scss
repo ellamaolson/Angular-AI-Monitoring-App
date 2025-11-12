@@ -1,0 +1,17 @@
+.predictions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 2rem clamp(1rem, 4vw, 3rem);
+}
+
+.predictions h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 600;
+}
+
+.predictions p {
+  margin: 0;
+  color: rgba(0, 0, 0, 0.65);
+}

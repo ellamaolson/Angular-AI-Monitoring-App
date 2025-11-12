@@ -12,6 +12,13 @@ export const routes: Routes = [
       import('./features/overview/overview-page.component').then((m) => m.OverviewPageComponent),
   },
   {
+    path: 'predictions',
+    loadComponent: () =>
+      import('./features/predictions/predictions-page.component').then(
+        (m) => m.PredictionsPageComponent
+      ),
+  },
+  {
     path: '**',
     redirectTo: 'overview',
   },

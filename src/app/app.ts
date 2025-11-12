@@ -29,5 +29,10 @@ export class App {
       icon: 'dashboard',
       link: '/overview',
     },
+    {
+      label: 'Predictions',
+      icon: 'table_view',
+      link: '/predictions',
+    },
   ];
 }
