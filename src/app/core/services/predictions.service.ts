@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { map, Observable } from 'rxjs';
 
 import { Prediction } from '../models';
 
@@ -14,7 +14,12 @@ export class PredictionsService {
   constructor(private readonly http: HttpClient) {}
 
   list(modelId: string, page = 1, limit = this.defaultLimit): Observable<Prediction[]> {
-    const params = new HttpParams().set('modelId', modelId).set('_page', page).set('_limit', limit);
+    const params = new HttpParams()
+      .set('modelId', modelId)
+      .set('_page', page)
+      .set('_limit', limit)
+      .set('_sort', 'timestamp')
+      .set('_order', 'asc');
 
     return this.http.get<Prediction[]>(this.baseUrl, { params });
   }
