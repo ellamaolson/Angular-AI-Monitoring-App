@@ -1,16 +1,14 @@
 # Case Study — Responsible AI Model Oversight (Frontend Only)
 
-Welcome! Your task is to build a small **Angular** application that helps risk/compliance teams
+Here is an **Angular** application that helps risk/compliance teams
 **monitor a model, investigate predictions, and walk through a lightweight compliance checklist**.
-This is **frontend-only**; you’ll consume a mocked REST API (provided in `data.json`).
-
-> Timebox: **3 hours**. Aim for completeness of the critical user journeys over breadth.
+This is **frontend-only**; I'm consuming a mocked REST API (provided in `data.json`).
 
 ---
 
-## Scenario
+## Concept
 
-You’re building a slice of a Responsible AI oversight UI for a binary classification model
+Here's a slice of a Responsible AI oversight UI for a binary classification model
 (**"CreditRisk–v3"**). Users need to:
 
 1. See model **health & drift** at a glance.
@@ -18,11 +16,9 @@ You’re building a slice of a Responsible AI oversight UI for a binary classifi
 3. Review **audit events**.
 4. Complete a **compliance checklist** and export a summary.
 
-(Think of Deeploy’s focus on explainability, monitoring, and governance.)
-
 ---
 
-## What to Build (Minimum)
+## What is being Built
 
 ### 1) Model Overview
 
@@ -52,7 +48,7 @@ You’re building a slice of a Responsible AI oversight UI for a binary classifi
 
 ---
 
-## Nice-to-Have (Stretch, optional)
+## Specifications
 
 - **ETag-style caching** (store last fetched and show "stale" badge).
 - **A11y polish**: focus management when opening details; labelled inputs; visible focus states.
@@ -62,37 +58,16 @@ You’re building a slice of a Responsible AI oversight UI for a binary classifi
 
 ---
 
-## Tech Constraints
+## Tech Stack
 
 - **Angular** (v15+), **TypeScript**.
 - SCSS (SASS) for styling.
-- REST-only via `fetch` or `HttpClient`.
-- No backend coding required.
-
-You can use either:
-
+- REST-only APIs.
+- No backend code.
 - `json-server` to serve `data.json` on `http://localhost:4000`, or
-- `angular-in-memory-web-api`.
 
 ---
 
 ## API (Mock)
 
 Base URL (recommended): `http://localhost:4000/api`
-
-### Models
-
-`GET /api/models/:id`
-
-```ts
-type Model = {
-  id: string;
-  name: string;
-  version: string;
-  owner: string;
-  createdAt: string;
-  lastDeployedAt: string;
-  tags: string[];
-  riskTier: 'low' | 'medium' | 'high';
-};
-```
