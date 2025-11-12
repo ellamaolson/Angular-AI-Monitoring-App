@@ -1,4 +1,176 @@
 <section class="predictions">
-  <h1>Predictions Explorer</h1>
-  <p>Coming soon: search, filter, and inspect live predictions.</p>
+  <header class="predictions__header">
+    <h1>Predictions Explorer</h1>
+    <p>Review recent predictions for model CreditRisk–v3 and inspect their explanations.</p>
+  </header>
+
+  @if (stateStream | async; as state) {
+  <mat-drawer-container class="predictions__container">
+    <mat-drawer
+      #detailsDrawer="matDrawer"
+      position="end"
+      mode="side"
+      class="predictions__drawer"
+      [opened]="!!selectedPrediction"
+      (closedStart)="onCloseDetails()"
+    >
+      @if (selectedPrediction; as prediction) {
+      <div class="predictions__drawer-content">
+        <header class="predictions__drawer-header">
+          <div>
+            <h2>Prediction {{ prediction.id }}</h2>
+            <p>{{ prediction.timestamp | date : 'medium' }}</p>
+          </div>
+          <button mat-icon-button (click)="detailsDrawer.close()" aria-label="Close details">
+            <mat-icon>close</mat-icon>
+          </button>
+        </header>
+
+        <section class="predictions__drawer-section">
+          <h3>Decision</h3>
+          <div class="predictions__decision">
+            <span class="predictions__decision-badge">{{ prediction.decision }}</span>
+            <span>Score: {{ prediction.score | number : '1.2-2' }}</span>
+            <span>Latency: {{ prediction.latencyMs | number : '1.0-0' }} ms</span>
+          </div>
+        </section>
+
+        <section class="predictions__drawer-section">
+          <h3>Input features</h3>
+          <dl class="predictions__features">
+            @for (entry of prediction.inputFeatures | keyvalue; track entry.key) {
+            <div class="predictions__feature">
+              <dt>{{ entry.key }}</dt>
+              <dd>{{ entry.value }}</dd>
+            </div>
+            }
+          </dl>
+        </section>
+
+        <section class="predictions__drawer-section">
+          <h3>Explanations</h3>
+          <table class="predictions__explanations">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Contribution</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (explanation of prediction.explanations; track explanation.feature) {
+              <tr>
+                <td>{{ explanation.feature }}</td>
+                <td>{{ explanation.contribution | number : '1.2-2' }}</td>
+              </tr>
+              }
+            </tbody>
+          </table>
+        </section>
+
+        <section class="predictions__drawer-section">
+          <h3>Fairness context</h3>
+          <div class="predictions__sensitive-attributes">
+            @for (attribute of prediction.sensitiveAttributes | keyvalue; track attribute.key) {
+            <div class="predictions__sensitive-attribute">
+              <span class="predictions__sensitive-key">{{ attribute.key }}</span>
+              <span class="predictions__sensitive-value">{{ attribute.value }}</span>
+            </div>
+            }
+          </div>
+          <p class="predictions__disclaimer">
+            Sensitive attributes are presented to support fairness assessments. Handle with care and
+            follow governance policies.
+          </p>
+        </section>
+      </div>
+      }
+    </mat-drawer>
+
+    <mat-drawer-content>
+      @switch (state.status) { @case ('loading') {
+      <div class="predictions__loading">
+        <mat-icon>hourglass_empty</mat-icon>
+        <span>Loading predictions…</span>
+      </div>
+      } @case ('error') {
+      <div class="predictions__error" role="alert">
+        <mat-icon color="warn">error_outline</mat-icon>
+        <div>
+          <h2>Unable to load predictions</h2>
+          <p>Check your connection and try again.</p>
+        </div>
+      </div>
+      } @case ('loaded') {
+      <div class="predictions__table-wrapper">
+        <table mat-table [dataSource]="state.data" class="predictions__table">
+          <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef>ID</th>
+            <td mat-cell *matCellDef="let row">{{ row.id }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="timestamp">
+            <th mat-header-cell *matHeaderCellDef>Timestamp</th>
+            <td mat-cell *matCellDef="let row">
+              {{ row.timestamp | date : 'short' }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="inputSummary">
+            <th mat-header-cell *matHeaderCellDef>Input summary</th>
+            <td mat-cell *matCellDef="let row">{{ row.inputSummary }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="score">
+            <th mat-header-cell *matHeaderCellDef>Score</th>
+            <td mat-cell *matCellDef="let row">{{ row.score | number : '1.2-2' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="decision">
+            <th mat-header-cell *matHeaderCellDef>Decision</th>
+            <td mat-cell *matCellDef="let row">
+              <span
+                class="predictions__decision-chip predictions__decision-chip--{{
+                  row.decision | lowercase
+                }}"
+              >
+                {{ row.decision }}
+              </span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="latencyMs">
+            <th mat-header-cell *matHeaderCellDef>Latency</th>
+            <td mat-cell *matCellDef="let row">{{ row.latencyMs }} ms</td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr
+            mat-row
+            *matRowDef="let row; columns: displayedColumns; trackBy: trackById"
+            (click)="onSelectPrediction(row); detailsDrawer.open()"
+            class="predictions__row"
+          ></tr>
+        </table>
+
+        <div class="predictions__pagination">
+          <button
+            mat-stroked-button
+            (click)="previousPage()"
+            [disabled]="isFirstPage()"
+            type="button"
+          >
+            <mat-icon>chevron_left</mat-icon>
+            Previous
+          </button>
+          <span>Page {{ state.page }}</span>
+          <button mat-stroked-button (click)="nextPage()" [disabled]="!hasMore()" type="button">
+            Next
+            <mat-icon>chevron_right</mat-icon>
+          </button>
+        </div>
+      </div>
+      } }
+    </mat-drawer-content>
+  </mat-drawer-container>
+  }
 </section>
