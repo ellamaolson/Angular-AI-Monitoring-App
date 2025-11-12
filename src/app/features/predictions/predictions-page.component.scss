@@ -6,6 +6,12 @@
   min-height: 100%;
 }
 
+.predictions__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
 .predictions__header h1 {
   margin: 0;
   font-size: clamp(1.75rem, 3vw, 2.25rem);
@@ -13,7 +19,7 @@
 }
 
 .predictions__header p {
-  margin: 0.25rem 0 0;
+  margin: 0;
   color: rgba(0, 0, 0, 0.65);
 }
 
@@ -201,6 +207,21 @@
 
 .predictions__error {
   color: rgba(198, 40, 40, 0.9);
+}
+
+.predictions__group-header-row {
+  background: rgba(63, 81, 181, 0.08);
+}
+
+.predictions__group-header {
+  text-align: center;
+  font-weight: 600;
+  padding: 0.75rem 0.5rem;
+}
+
+.predictions__table th,
+.predictions__table td {
+  padding: 0.75rem 0.5rem;
 }
 
 @media (max-width: 900px) {

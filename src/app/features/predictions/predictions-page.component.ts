@@ -49,7 +49,22 @@ export class PredictionsPageComponent {
 
   private readonly modelId = 'credit-risk-v3';
   readonly pageSize = 10;
-  readonly displayedColumns = ['id', 'timestamp', 'inputSummary', 'score', 'decision', 'latencyMs'];
+  readonly inputSummaryColumns = [
+    'age',
+    'income',
+    'openLoans',
+    'delinquencies',
+    'dti',
+    'loanAmount',
+  ];
+  readonly displayedColumns = [
+    'id',
+    'timestamp',
+    ...this.inputSummaryColumns,
+    'score',
+    'decision',
+    'latencyMs',
+  ];
 
   private readonly pageSignal = signal(1);
   private readonly stateSignal = signal<PredictionViewState>({

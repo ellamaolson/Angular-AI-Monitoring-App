@@ -115,9 +115,36 @@
             </td>
           </ng-container>
 
-          <ng-container matColumnDef="inputSummary">
-            <th mat-header-cell *matHeaderCellDef>Input summary</th>
-            <td mat-cell *matCellDef="let row">{{ row.inputSummary }}</td>
+          <ng-container matColumnDef="age">
+            <th mat-header-cell *matHeaderCellDef>Age</th>
+            <td mat-cell *matCellDef="let row">{{ row.inputFeatures.age }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="income">
+            <th mat-header-cell *matHeaderCellDef>Income</th>
+            <td mat-cell *matCellDef="let row">{{ row.inputFeatures['annual_income_k'] }}k</td>
+          </ng-container>
+
+          <ng-container matColumnDef="openLoans">
+            <th mat-header-cell *matHeaderCellDef>Open loans</th>
+            <td mat-cell *matCellDef="let row">{{ row.inputFeatures['num_open_loans'] }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="delinquencies">
+            <th mat-header-cell *matHeaderCellDef>Delinquencies</th>
+            <td mat-cell *matCellDef="let row">{{ row.inputFeatures['num_delinquencies_24m'] }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="dti">
+            <th mat-header-cell *matHeaderCellDef>Debt-to-income</th>
+            <td mat-cell *matCellDef="let row">
+              {{ row.inputFeatures['debt_to_income'] | number : '1.2-2' }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="loanAmount">
+            <th mat-header-cell *matHeaderCellDef>Loan amount</th>
+            <td mat-cell *matCellDef="let row">{{ row.inputFeatures['loan_amount_k'] }}k</td>
           </ng-container>
 
           <ng-container matColumnDef="score">
@@ -142,6 +169,12 @@
             <th mat-header-cell *matHeaderCellDef>Latency</th>
             <td mat-cell *matCellDef="let row">{{ row.latencyMs }} ms</td>
           </ng-container>
+
+          <tr class="predictions__group-header-row">
+            <th class="predictions__group-header" colspan="2">Prediction</th>
+            <th class="predictions__group-header" colspan="6">Input summary</th>
+            <th class="predictions__group-header" colspan="3">Outcome</th>
+          </tr>
 
           <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
           <tr
