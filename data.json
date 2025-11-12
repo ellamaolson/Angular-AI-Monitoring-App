@@ -101,6 +101,371 @@
         { "feature": "annual_income_k", "contribution": 0.09 },
         { "feature": "age", "contribution": 0.02 }
       ]
+    },
+    {
+      "id": "p-10004",
+      "modelId": "credit-risk-v3",
+      "timestamp": "2025-11-10T12:12:45Z",
+      "inputSummary": "age=37, income=45k, debts=2",
+      "latencyMs": 57,
+      "decision": "Approve",
+      "score": 0.73,
+      "sensitiveAttributes": { "gender": "M", "ageBracket": "35-54" },
+      "inputFeatures": {
+        "age": 37,
+        "annual_income_k": 45,
+        "num_open_loans": 3,
+        "num_delinquencies_24m": 0,
+        "debt_to_income": 0.29,
+        "loan_amount_k": 10
+      },
+      "explanations": [
+        { "feature": "debt_to_income", "contribution": 0.22 },
+        { "feature": "annual_income_k", "contribution": 0.16 },
+        { "feature": "num_delinquencies_24m", "contribution": 0.08 },
+        { "feature": "loan_amount_k", "contribution": -0.04 }
+      ]
+    },
+    {
+      "id": "p-10005",
+      "modelId": "credit-risk-v3",
+      "timestamp": "2025-11-10T12:15:01Z",
+      "inputSummary": "age=49, income=60k, debts=1",
+      "latencyMs": 62,
+      "decision": "Approve",
+      "score": 0.82,
+      "sensitiveAttributes": { "gender": "F", "ageBracket": "35-54" },
+      "inputFeatures": {
+        "age": 49,
+        "annual_income_k": 60,
+        "num_open_loans": 2,
+        "num_delinquencies_24m": 0,
+        "debt_to_income": 0.27,
+        "loan_amount_k": 9
+      },
+      "explanations": [
+        { "feature": "annual_income_k", "contribution": 0.22 },
+        { "feature": "debt_to_income", "contribution": 0.19 },
+        { "feature": "num_delinquencies_24m", "contribution": 0.09 },
+        { "feature": "loan_amount_k", "contribution": -0.05 }
+      ]
+    },
+    {
+      "id": "p-10006",
+      "modelId": "credit-risk-v3",
+      "timestamp": "2025-11-10T12:18:22Z",
+      "inputSummary": "age=25, income=30k, debts=3",
+      "latencyMs": 68,
+      "decision": "Deny",
+      "score": 0.22,
+      "sensitiveAttributes": { "gender": "M", "ageBracket": "18-34" },
+      "inputFeatures": {
+        "age": 25,
+        "annual_income_k": 30,
+        "num_open_loans": 4,
+        "num_delinquencies_24m": 2,
+        "debt_to_income": 0.58,
+        "loan_amount_k": 20
+      },
+      "explanations": [
+        { "feature": "debt_to_income", "contribution": -0.33 },
+        { "feature": "num_delinquencies_24m", "contribution": -0.21 },
+        { "feature": "annual_income_k", "contribution": 0.06 }
+      ]
+    },
+    {
+      "id": "p-10007",
+      "modelId": "credit-risk-v3",
+      "timestamp": "2025-11-10T12:20:11Z",
+      "inputSummary": "age=42, income=54k, debts=0",
+      "latencyMs": 54,
+      "decision": "Approve",
+      "score": 0.85,
+      "sensitiveAttributes": { "gender": "F", "ageBracket": "35-54" },
+      "inputFeatures": {
+        "age": 42,
+        "annual_income_k": 54,
+        "num_open_loans": 2,
+        "num_delinquencies_24m": 0,
+        "debt_to_income": 0.25,
+        "loan_amount_k": 8
+      },
+      "explanations": [
+        { "feature": "debt_to_income", "contribution": 0.25 },
+        { "feature": "num_delinquencies_24m", "contribution": 0.18 },
+        { "feature": "annual_income_k", "contribution": 0.14 }
+      ]
+    },
+    {
+      "id": "p-10008",
+      "modelId": "credit-risk-v3",
+      "timestamp": "2025-11-10T12:24:07Z",
+      "inputSummary": "age=33, income=39k, debts=2",
+      "latencyMs": 63,
+      "decision": "Approve",
+      "score": 0.66,
+      "sensitiveAttributes": { "gender": "F", "ageBracket": "18-34" },
+      "inputFeatures": {
+        "age": 33,
+        "annual_income_k": 39,
+        "num_open_loans": 2,
+        "num_delinquencies_24m": 1,
+        "debt_to_income": 0.37,
+        "loan_amount_k": 12
+      },
+      "explanations": [
+        { "feature": "annual_income_k", "contribution": 0.17 },
+        { "feature": "debt_to_income", "contribution": 0.11 },
+        { "feature": "num_delinquencies_24m", "contribution": -0.09 }
+      ]
+    },
+    {
+      "id": "p-10009",
+      "modelId": "credit-risk-v3",
+      "timestamp": "2025-11-10T12:28:50Z",
+      "inputSummary": "age=56, income=70k, debts=1",
+      "latencyMs": 58,
+      "decision": "Approve",
+      "score": 0.89,
+      "sensitiveAttributes": { "gender": "M", "ageBracket": "55+" },
+      "inputFeatures": {
+        "age": 56,
+        "annual_income_k": 70,
+        "num_open_loans": 2,
+        "num_delinquencies_24m": 0,
+        "debt_to_income": 0.23,
+        "loan_amount_k": 8
+      },
+      "explanations": [
+        { "feature": "debt_to_income", "contribution": 0.26 },
+        { "feature": "annual_income_k", "contribution": 0.18 },
+        { "feature": "num_delinquencies_24m", "contribution": 0.07 }
+      ]
+    },
+    {
+      "id": "p-10010",
+      "modelId": "credit-risk-v3",
+      "timestamp": "2025-11-10T12:33:12Z",
+      "inputSummary": "age=31, income=28k, debts=2",
+      "latencyMs": 67,
+      "decision": "Deny",
+      "score": 0.34,
+      "sensitiveAttributes": { "gender": "F", "ageBracket": "18-34" },
+      "inputFeatures": {
+        "age": 31,
+        "annual_income_k": 28,
+        "num_open_loans": 3,
+        "num_delinquencies_24m": 1,
+        "debt_to_income": 0.49,
+        "loan_amount_k": 14
+      },
+      "explanations": [
+        { "feature": "debt_to_income", "contribution": -0.22 },
+        { "feature": "num_delinquencies_24m", "contribution": -0.17 },
+        { "feature": "annual_income_k", "contribution": 0.05 }
+      ]
+    },
+    {
+      "id": "p-10011",
+      "modelId": "credit-risk-v3",
+      "timestamp": "2025-11-10T12:36:02Z",
+      "inputSummary": "age=47, income=58k, debts=3",
+      "latencyMs": 60,
+      "decision": "Approve",
+      "score": 0.69,
+      "sensitiveAttributes": { "gender": "M", "ageBracket": "35-54" },
+      "inputFeatures": {
+        "age": 47,
+        "annual_income_k": 58,
+        "num_open_loans": 4,
+        "num_delinquencies_24m": 0,
+        "debt_to_income": 0.34,
+        "loan_amount_k": 13
+      },
+      "explanations": [
+        { "feature": "annual_income_k", "contribution": 0.21 },
+        { "feature": "debt_to_income", "contribution": 0.15 },
+        { "feature": "loan_amount_k", "contribution": -0.06 }
+      ]
+    },
+    {
+      "id": "p-10012",
+      "modelId": "credit-risk-v3",
+      "timestamp": "2025-11-10T12:39:25Z",
+      "inputSummary": "age=23, income=25k, debts=1",
+      "latencyMs": 59,
+      "decision": "Deny",
+      "score": 0.27,
+      "sensitiveAttributes": { "gender": "F", "ageBracket": "18-34" },
+      "inputFeatures": {
+        "age": 23,
+        "annual_income_k": 25,
+        "num_open_loans": 1,
+        "num_delinquencies_24m": 2,
+        "debt_to_income": 0.52,
+        "loan_amount_k": 9
+      },
+      "explanations": [
+        { "feature": "debt_to_income", "contribution": -0.26 },
+        { "feature": "num_delinquencies_24m", "contribution": -0.17 }
+      ]
+    },
+    {
+      "id": "p-10013",
+      "modelId": "credit-risk-v3",
+      "timestamp": "2025-11-10T12:43:18Z",
+      "inputSummary": "age=64, income=92k, debts=0",
+      "latencyMs": 52,
+      "decision": "Approve",
+      "score": 0.92,
+      "sensitiveAttributes": { "gender": "M", "ageBracket": "55+" },
+      "inputFeatures": {
+        "age": 64,
+        "annual_income_k": 92,
+        "num_open_loans": 2,
+        "num_delinquencies_24m": 0,
+        "debt_to_income": 0.19,
+        "loan_amount_k": 7
+      },
+      "explanations": [
+        { "feature": "annual_income_k", "contribution": 0.31 },
+        { "feature": "debt_to_income", "contribution": 0.26 },
+        { "feature": "age", "contribution": -0.05 }
+      ]
+    },
+    {
+      "id": "p-10014",
+      "modelId": "credit-risk-v3",
+      "timestamp": "2025-11-10T12:48:05Z",
+      "inputSummary": "age=39, income=42k, debts=4",
+      "latencyMs": 70,
+      "decision": "Deny",
+      "score": 0.33,
+      "sensitiveAttributes": { "gender": "F", "ageBracket": "35-54" },
+      "inputFeatures": {
+        "age": 39,
+        "annual_income_k": 42,
+        "num_open_loans": 5,
+        "num_delinquencies_24m": 1,
+        "debt_to_income": 0.51,
+        "loan_amount_k": 16
+      },
+      "explanations": [
+        { "feature": "debt_to_income", "contribution": -0.29 },
+        { "feature": "num_delinquencies_24m", "contribution": -0.15 }
+      ]
+    },
+    {
+      "id": "p-10015",
+      "modelId": "credit-risk-v3",
+      "timestamp": "2025-11-10T12:50:12Z",
+      "inputSummary": "age=52, income=64k, debts=2",
+      "latencyMs": 61,
+      "decision": "Approve",
+      "score": 0.77,
+      "sensitiveAttributes": { "gender": "F", "ageBracket": "35-54" },
+      "inputFeatures": {
+        "age": 52,
+        "annual_income_k": 64,
+        "num_open_loans": 3,
+        "num_delinquencies_24m": 0,
+        "debt_to_income": 0.31,
+        "loan_amount_k": 12
+      },
+      "explanations": [
+        { "feature": "annual_income_k", "contribution": 0.19 },
+        { "feature": "debt_to_income", "contribution": 0.13 }
+      ]
+    },
+    {
+      "id": "p-10016",
+      "modelId": "credit-risk-v3",
+      "timestamp": "2025-11-10T12:52:41Z",
+      "inputSummary": "age=46, income=47k, debts=3",
+      "latencyMs": 64,
+      "decision": "Approve",
+      "score": 0.61,
+      "sensitiveAttributes": { "gender": "M", "ageBracket": "35-54" },
+      "inputFeatures": {
+        "age": 46,
+        "annual_income_k": 47,
+        "num_open_loans": 3,
+        "num_delinquencies_24m": 1,
+        "debt_to_income": 0.39,
+        "loan_amount_k": 13
+      },
+      "explanations": [
+        { "feature": "annual_income_k", "contribution": 0.15 },
+        { "feature": "debt_to_income", "contribution": 0.11 },
+        { "feature": "num_delinquencies_24m", "contribution": -0.08 }
+      ]
+    },
+    {
+      "id": "p-10017",
+      "modelId": "credit-risk-v3",
+      "timestamp": "2025-11-10T12:57:10Z",
+      "inputSummary": "age=29, income=33k, debts=2",
+      "latencyMs": 66,
+      "decision": "Deny",
+      "score": 0.38,
+      "sensitiveAttributes": { "gender": "M", "ageBracket": "18-34" },
+      "inputFeatures": {
+        "age": 29,
+        "annual_income_k": 33,
+        "num_open_loans": 2,
+        "num_delinquencies_24m": 1,
+        "debt_to_income": 0.47,
+        "loan_amount_k": 14
+      },
+      "explanations": [
+        { "feature": "debt_to_income", "contribution": -0.24 },
+        { "feature": "num_delinquencies_24m", "contribution": -0.17 }
+      ]
+    },
+    {
+      "id": "p-10018",
+      "modelId": "credit-risk-v3",
+      "timestamp": "2025-11-10T13:02:00Z",
+      "inputSummary": "age=58, income=85k, debts=1",
+      "latencyMs": 55,
+      "decision": "Approve",
+      "score": 0.9,
+      "sensitiveAttributes": { "gender": "F", "ageBracket": "55+" },
+      "inputFeatures": {
+        "age": 58,
+        "annual_income_k": 85,
+        "num_open_loans": 2,
+        "num_delinquencies_24m": 0,
+        "debt_to_income": 0.22,
+        "loan_amount_k": 9
+      },
+      "explanations": [
+        { "feature": "annual_income_k", "contribution": 0.27 },
+        { "feature": "debt_to_income", "contribution": 0.2 }
+      ]
+    },
+    {
+      "id": "p-10019",
+      "modelId": "credit-risk-v3",
+      "timestamp": "2025-11-10T13:04:35Z",
+      "inputSummary": "age=40, income=51k, debts=2",
+      "latencyMs": 59,
+      "decision": "Approve",
+      "score": 0.68,
+      "sensitiveAttributes": { "gender": "M", "ageBracket": "35-54" },
+      "inputFeatures": {
+        "age": 40,
+        "annual_income_k": 51,
+        "num_open_loans": 2,
+        "num_delinquencies_24m": 1,
+        "debt_to_income": 0.36,
+        "loan_amount_k": 11
+      },
+      "explanations": [
+        { "feature": "annual_income_k", "contribution": 0.17 },
+        { "feature": "debt_to_income", "contribution": 0.12 },
+        { "feature": "num_delinquencies_24m", "contribution": -0.05 }
+      ]
     }
   ],
   "audit": [
