@@ -1,12 +1,5 @@
 import { Component, DestroyRef, Signal, computed, inject, signal } from '@angular/core';
-import {
-  AsyncPipe,
-  DatePipe,
-  DecimalPipe,
-  KeyValuePipe,
-  LowerCasePipe,
-  SlicePipe,
-} from '@angular/common';
+import { AsyncPipe, DatePipe, DecimalPipe, KeyValuePipe, LowerCasePipe } from '@angular/common';
 import { MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
@@ -44,14 +37,12 @@ interface PredictionViewState {
     DecimalPipe,
     KeyValuePipe,
     LowerCasePipe,
-    SlicePipe,
   ],
 })
 export class PredictionsPageComponent {
   private readonly predictionsService = inject(PredictionsService);
   private readonly destroyRef = inject(DestroyRef);
 
-  private readonly modelId = 'credit-risk-v3';
   readonly pageSize = 10;
   readonly inputSummaryColumns = [
     'age',
@@ -131,7 +122,7 @@ export class PredictionsPageComponent {
             return of({ predictions: cached, page, fromCache: true });
           }
           return this.predictionsService
-            .list(this.modelId, page, this.pageSize)
+            .list(page, this.pageSize)
             .pipe(map((predictions) => ({ predictions, page, fromCache: false })));
         }),
         takeUntilDestroyed(this.destroyRef)

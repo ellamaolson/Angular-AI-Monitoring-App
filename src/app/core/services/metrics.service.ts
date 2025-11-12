@@ -3,6 +3,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { map, Observable } from 'rxjs';
 
 import { ModelMetrics } from '../models';
+import { ModelContextStore } from '../state';
 
 @Injectable({
   providedIn: 'root',
@@ -10,10 +11,15 @@ import { ModelMetrics } from '../models';
 export class MetricsService {
   private readonly baseUrl = '/api/metrics';
 
-  constructor(private readonly http: HttpClient) {}
+  constructor(
+    private readonly http: HttpClient,
+    private readonly modelContext: ModelContextStore
+  ) {}
 
-  getMetricsForModel(modelId: string): Observable<ModelMetrics> {
+  getMetrics(): Observable<ModelMetrics> {
+    const modelId = this.modelContext.getModelId();
     const params = new HttpParams().set('modelId', modelId);
+
     return this.http.get<ModelMetrics[]>(this.baseUrl, { params }).pipe(
       map((items) => items[0]),
       map((item) => {

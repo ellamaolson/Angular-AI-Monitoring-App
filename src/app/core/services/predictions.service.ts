@@ -1,19 +1,24 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { map, Observable } from 'rxjs';
+import { Observable } from 'rxjs';
 
 import { Prediction } from '../models';
+import { ModelContextStore } from '../state';
 
 @Injectable({
   providedIn: 'root',
 })
 export class PredictionsService {
   private readonly baseUrl = '/api/predictions';
-  private readonly defaultLimit = 20;
+  private readonly defaultLimit = 10;
 
-  constructor(private readonly http: HttpClient) {}
+  constructor(
+    private readonly http: HttpClient,
+    private readonly modelContext: ModelContextStore
+  ) {}
 
-  list(modelId: string, page = 1, limit = this.defaultLimit): Observable<Prediction[]> {
+  list(page = 1, limit = this.defaultLimit): Observable<Prediction[]> {
+    const modelId = this.modelContext.getModelId();
     const params = new HttpParams()
       .set('modelId', modelId)
       .set('_page', page)

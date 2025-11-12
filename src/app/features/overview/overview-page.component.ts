@@ -4,13 +4,14 @@ import { MatCardModule } from '@angular/material/card';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatIconModule } from '@angular/material/icon';
-import { combineLatest, map } from 'rxjs';
+import { combineLatest, map, tap } from 'rxjs';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 
 import { MetricsService, ModelService } from '../../core/services';
 import { Model, ModelMetrics } from '../../core/models';
 import { DriftColorPipe } from '../../shared/pipes/drift-color.pipe';
 import { ErrorRateColorPipe } from '../../shared/pipes/error-rate-color.pipe';
+import { ModelContextStore } from '../../core/state';
 
 type LoadState<T> =
   | { status: 'loading' }
@@ -54,6 +55,7 @@ interface OverviewViewModel {
 export class OverviewPageComponent {
   private readonly modelService = inject(ModelService);
   private readonly metricsService = inject(MetricsService);
+  private readonly modelContext = inject(ModelContextStore);
   private readonly destroyRef = inject(DestroyRef);
 
   private readonly modelId = 'credit-risk-v3';
@@ -66,8 +68,10 @@ export class OverviewPageComponent {
 
   constructor() {
     combineLatest([
-      this.modelService.getModel(this.modelId),
-      this.metricsService.getMetricsForModel(this.modelId),
+      this.modelService
+        .getModel(this.modelId)
+        .pipe(tap((model) => this.modelContext.setModelId(model.id))),
+      this.metricsService.getMetrics(),
     ])
       .pipe(
         map(([model, metrics]) => this.buildViewModel(model, metrics)),
