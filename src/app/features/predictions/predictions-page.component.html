@@ -4,6 +4,21 @@
     <p>Review recent predictions for model CreditRisk–v3 and inspect their explanations.</p>
   </header>
 
+  <div class="predictions__search-container">
+    <mat-form-field appearance="outline" class="predictions__search">
+      <mat-label>Search predictions</mat-label>
+      <input
+        matInput
+        type="search"
+        placeholder="Search by ID, decision, score, or input features"
+        (input)="updateSearch($event.target.value)"
+      />
+      <button mat-icon-button matSuffix (click)="updateSearch('')" aria-label="Clear search">
+        <mat-icon>close</mat-icon>
+      </button>
+    </mat-form-field>
+  </div>
+
   @if (stateStream | async; as state) {
   <mat-drawer-container class="predictions__container">
     <mat-drawer
@@ -102,7 +117,47 @@
       </div>
       } @case ('loaded') {
       <div class="predictions__table-wrapper">
-        <table mat-table [dataSource]="state.data" class="predictions__table">
+        @if (filteredData().length === 0) {
+        <div class="predictions__empty">
+          <mat-icon>search_off</mat-icon>
+          <p>No predictions match your search.</p>
+        </div>
+        }
+
+        <table mat-table [dataSource]="filteredData()" class="predictions__table">
+          <ng-container matColumnDef="groupPrediction">
+            <th
+              mat-header-cell
+              *matHeaderCellDef
+              class="predictions__group-header"
+              [attr.colspan]="2"
+            >
+              Prediction
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="groupInput">
+            <th
+              mat-header-cell
+              *matHeaderCellDef
+              class="predictions__group-header"
+              [attr.colspan]="inputSummaryColumns.length"
+            >
+              Input summary
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="groupOutcome">
+            <th
+              mat-header-cell
+              *matHeaderCellDef
+              class="predictions__group-header"
+              [attr.colspan]="3"
+            >
+              Outcome
+            </th>
+          </ng-container>
+
           <ng-container matColumnDef="id">
             <th mat-header-cell *matHeaderCellDef>ID</th>
             <td mat-cell *matCellDef="let row">{{ row.id }}</td>
@@ -170,11 +225,11 @@
             <td mat-cell *matCellDef="let row">{{ row.latencyMs }} ms</td>
           </ng-container>
 
-          <tr class="predictions__group-header-row">
-            <th class="predictions__group-header" colspan="2">Prediction</th>
-            <th class="predictions__group-header" colspan="6">Input summary</th>
-            <th class="predictions__group-header" colspan="3">Outcome</th>
-          </tr>
+          <tr
+            mat-header-row
+            *matHeaderRowDef="groupHeaderColumns"
+            class="predictions__group-header-row"
+          ></tr>
 
           <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
           <tr

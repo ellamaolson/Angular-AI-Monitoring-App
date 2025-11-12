@@ -1,4 +1,4 @@
-import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { Component, DestroyRef, Signal, computed, inject, signal } from '@angular/core';
 import {
   AsyncPipe,
   DatePipe,
@@ -12,8 +12,10 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
-import { map, switchMap, tap } from 'rxjs';
+import { Observable, map, switchMap, tap } from 'rxjs';
 
 import { PredictionsService } from '../../core/services';
 import { Prediction } from '../../core/models';
@@ -35,6 +37,8 @@ interface PredictionViewState {
     MatDividerModule,
     MatIconModule,
     MatSidenavModule,
+    MatFormFieldModule,
+    MatInputModule,
     AsyncPipe,
     DatePipe,
     DecimalPipe,
@@ -65,8 +69,10 @@ export class PredictionsPageComponent {
     'decision',
     'latencyMs',
   ];
+  readonly groupHeaderColumns = ['groupPrediction', 'groupInput', 'groupOutcome'];
 
   private readonly pageSignal = signal(1);
+  private readonly searchSignal = signal('');
   private readonly stateSignal = signal<PredictionViewState>({
     status: 'loading',
     data: [],
@@ -77,19 +83,40 @@ export class PredictionsPageComponent {
   readonly stateStream = toObservable(this.stateSignal);
   readonly isFirstPage = computed(() => this.pageSignal() === 1);
   readonly hasMore = computed(() => this.hasMoreSignal());
+  readonly searchQuery = computed(() => this.searchSignal().trim().toLowerCase());
+  readonly filteredData: Signal<Prediction[]> = computed(() => {
+    const state = this.stateSignal();
+    const query = this.searchQuery();
+
+    if (!query) {
+      return state.data;
+    }
+
+    return state.data.filter((prediction) =>
+      [
+        prediction.id,
+        prediction.timestamp,
+        prediction.decision,
+        prediction.score.toString(),
+        prediction.inputSummary,
+        prediction.inputFeatures['age'],
+        prediction.inputFeatures['annual_income_k'],
+        prediction.inputFeatures['num_open_loans'],
+        prediction.inputFeatures['num_delinquencies_24m'],
+        prediction.inputFeatures['debt_to_income'],
+        prediction.inputFeatures['loan_amount_k'],
+      ]
+        .filter((value) => value !== undefined && value !== null)
+        .some((value) => value.toString().toLowerCase().includes(query))
+    );
+  });
 
   selectedPrediction?: Prediction;
 
   constructor() {
     toObservable(this.pageSignal)
       .pipe(
-        tap((page) =>
-          this.stateSignal.update((state) => ({
-            ...state,
-            status: 'loading',
-            page,
-          }))
-        ),
+        tap((page) => this.stateSignal.update((state) => ({ ...state, status: 'loading', page }))),
         switchMap((page) =>
           this.predictionsService
             .list(this.modelId, page, this.pageSize)
@@ -99,11 +126,7 @@ export class PredictionsPageComponent {
       )
       .subscribe({
         next: ({ predictions, page }) => {
-          this.stateSignal.set({
-            status: 'loaded',
-            page,
-            data: predictions,
-          });
+          this.stateSignal.set({ status: 'loaded', page, data: predictions });
           this.hasMoreSignal.set(predictions.length === this.pageSize);
         },
         error: () => {
@@ -124,6 +147,10 @@ export class PredictionsPageComponent {
     this.selectedPrediction = undefined;
   }
 
+  updateSearch(value: string): void {
+    this.searchSignal.set(value);
+  }
+
   nextPage(): void {
     if (!this.hasMore()) {
       return;
@@ -135,6 +162,6 @@ export class PredictionsPageComponent {
     if (this.pageSignal() === 1) {
       return;
     }
-    this.pageSignal.update((page) => page - 1);
+    this.pageSignal.update((page) => Math.max(1, page - 1));
   }
 }
