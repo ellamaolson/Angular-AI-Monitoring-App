@@ -15,7 +15,7 @@ import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
-import { Observable, map, switchMap, tap } from 'rxjs';
+import { Observable, map, switchMap, tap, of } from 'rxjs';
 
 import { PredictionsService } from '../../core/services';
 import { Prediction } from '../../core/models';
@@ -73,6 +73,7 @@ export class PredictionsPageComponent {
 
   private readonly pageSignal = signal(1);
   private readonly searchSignal = signal('');
+  private readonly cacheSignal = signal<Record<number, Prediction[]>>({});
   private readonly stateSignal = signal<PredictionViewState>({
     status: 'loading',
     data: [],
@@ -116,16 +117,33 @@ export class PredictionsPageComponent {
   constructor() {
     toObservable(this.pageSignal)
       .pipe(
-        tap((page) => this.stateSignal.update((state) => ({ ...state, status: 'loading', page }))),
-        switchMap((page) =>
-          this.predictionsService
+        tap((page) => {
+          const cached = this.cacheSignal()[page];
+          if (cached) {
+            this.stateSignal.set({ status: 'loaded', page, data: cached });
+          } else {
+            this.stateSignal.update((state) => ({ ...state, status: 'loading', page }));
+          }
+        }),
+        switchMap((page) => {
+          const cached = this.cacheSignal()[page];
+          if (cached) {
+            return of({ predictions: cached, page, fromCache: true });
+          }
+          return this.predictionsService
             .list(this.modelId, page, this.pageSize)
-            .pipe(map((predictions) => ({ predictions, page })))
-        ),
+            .pipe(map((predictions) => ({ predictions, page, fromCache: false })));
+        }),
         takeUntilDestroyed(this.destroyRef)
       )
       .subscribe({
-        next: ({ predictions, page }) => {
+        next: ({ predictions, page, fromCache }) => {
+          if (!fromCache) {
+            this.cacheSignal.update((cache) => ({
+              ...cache,
+              [page]: predictions,
+            }));
+          }
           this.stateSignal.set({ status: 'loaded', page, data: predictions });
           this.hasMoreSignal.set(predictions.length === this.pageSize);
         },
@@ -163,5 +181,9 @@ export class PredictionsPageComponent {
       return;
     }
     this.pageSignal.update((page) => Math.max(1, page - 1));
+  }
+
+  clearCache(): void {
+    this.cacheSignal.set({});
   }
 }
